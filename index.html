@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование</title>
+</head>
+<body>
+    <h1>Мой вариантик</h1>
+    
+    <div id="results"></div> <!-- блок для вывода -->
+
+    <script>
+        // 1. Подсчет процента
+        function percentage(total, percent) {
+            return total * percent / 100;
+        }
+
+        // 2. Проверка вхождения подстроки
+        function contains(str, subStr) {
+            return str.includes(subStr);
+        }
+
+        // 3. Логическое "И НЕ"
+        function andNot(a, b) {
+            return a && !b;
+        }
+
+        // 4. Удаление свойства из объекта
+        function removeKey(obj, key) {
+            delete obj[key];
+            return obj;
+        }
+
+        // 5. Длина массива
+        function getLength(array) {
+            return array.length;
+        }
+
+        // 6. Сумма чисел массива
+        function sumArray(array) {
+            return array.reduce((sum, num) => sum + num, 0);
+        }
+
+        // 7. Добавление префикса к строкам
+        function addPrefix(array, prefix) {
+            return array.map(item => prefix + item);
+        }
+
+        // --- Тестирование функций ---
+        let output = "";
+        output += "Подсчет процента: 200 от 15% = " + percentage(200, 15) + "<br>";
+        output += "Проверка вхождения 'вет': 'Привет' содержит? " + contains("Привет", "вет") + "<br>";
+        output += "Логическое 'И НЕ' (true, false): " + andNot(true, false) + "<br>";
+        output += "Удаление ключа 'age' из {name:'Ира', age:25}: " + JSON.stringify(removeKey({name:'Ира', age:25}, 'age')) + "<br>";
+        output += "Длина массива [1,2,3,4]: " + getLength([1,2,3,4]) + "<br>";
+        output += "Сумма чисел массива [10,20,30]: " + sumArray([10,20,30]) + "<br>";
+        output += "Добавление префикса 'ID-' к ['001','002']: " + addPrefix(['001','002'], 'ID-') + "<br>";
+
+        // Выводим в div
+        document.getElementById("results").innerHTML = output;
+    </script>
+</body>
+</html>
